@@ -1,0 +1,16 @@
+ci #1, commit db7681c
+job: docker
+step: Scan image with Trivy
+base image: python:3.8-slim
+exit code: 1
+severity: CRITICAL
+
+Найденные CVE (CRITICAL):
+- CVE-2026-31789 (libssl3)
+- CVE-2026-13221 (openssl)
+- CVE-2026-42496 (perl)
+- CVE-2026-8376  (perl)
+- CVE-2023-45853 (zlib1g)
+
+Починка: FROM python:3.8-slim -> FROM python:3.12-slim (commit de18609)
+Повторный прогон ci #2 — зелёный.
