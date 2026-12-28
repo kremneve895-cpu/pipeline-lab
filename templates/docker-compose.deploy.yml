@@ -1,0 +1,8 @@
+# Деплой приложения: образ приезжает через JCR (Artifactory) на порту 8081.
+services:
+  app:
+    image: localhost:8081/docker/kremneve895-cpu/pipeline-lab:latest
+    container_name: demo-app
+    ports:
+      - "8080:8000"
+    restart: unless-stopped

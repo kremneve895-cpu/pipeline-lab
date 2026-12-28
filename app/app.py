@@ -1,11 +1,17 @@
-from flask import Flask
+import os
+
+from flask import Flask, jsonify
+
+APP_VERSION = os.environ.get("APP_VERSION", "dev")
 
 app = Flask(__name__)
 
-@app.route("/")
-def index():
-    return {"message": "pipeline-lab demo app"}
 
-@app.route("/health")
+@app.get("/")
+def index():
+    return jsonify(service="demo-app", version=APP_VERSION)
+
+
+@app.get("/health")
 def health():
-    return {"status": "ok"}
+    return jsonify(status="ok")

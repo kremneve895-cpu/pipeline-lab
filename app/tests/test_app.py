@@ -1,18 +1,22 @@
 from app import app
 
-def test_index():
-    client = app.test_client()
-    r = client.get("/")
-    assert r.status_code == 200
-    assert r.get_json()["message"] == "pipeline-lab demo app"
 
-def test_health():
-    client = app.test_client()
-    r = client.get("/health")
-    assert r.status_code == 200
-    assert r.get_json()["status"] == "ok"
+def client():
+    app.config["TESTING"] = True
+    return app.test_client()
 
-def test_index_returns_json():
-    client = app.test_client()
-    r = client.get("/")
-    assert r.is_json
+
+def test_index_returns_200():
+    response = client().get("/")
+    assert response.status_code == 200
+
+
+def test_index_contains_version():
+    payload = client().get("/").get_json()
+    assert payload["service"] == "demo-app"
+    assert "version" in payload
+
+
+def test_health_is_ok():
+    payload = client().get("/health").get_json()
+    assert payload == {"status": "ok"}
